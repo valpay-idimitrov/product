@@ -1,5 +1,5 @@
 export interface HeaderStats {
-  period: string;
+  period?: string;
   avg: number;
   status: string;
   priorityMix: string;
@@ -96,7 +96,7 @@ export default function RoadmapHeader({ accent, stats }: { accent: string; stats
                 color: 'var(--txt-muted)',
               }}
             >
-              {stats.period}
+              {stats.period ?? 'Q3–Q4 2026 delivery'}
             </div>
             <div
               style={{

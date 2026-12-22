@@ -1,6 +1,6 @@
-# ValPay Q3 Roadmap — Next.js
+# ValPay Roadmap — Next.js
 
-Q3 2026 delivery roadmap. Gantt-style quarter view with expandable rows showing
+2027 plan (default tab) and 2026 delivery roadmap. Gantt-style quarter view with expandable rows showing
 each epic's Jira children, complexity, workflow progress and projected dates.
 
 ## Run

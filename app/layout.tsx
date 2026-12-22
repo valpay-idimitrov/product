@@ -2,8 +2,14 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Q3 Roadmap · ValPay',
-  description: 'Q3 2026 delivery roadmap — scope, status and projected dates from Jira.',
+  title: 'ValPay Roadmap',
+  description: 'ValPay Roadmap',
+  openGraph: {
+    title: 'ValPay Roadmap',
+    description: 'ValPay Roadmap',
+    siteName: 'ValPay',
+    type: 'website',
+  },
   // Internal board: keep it out of search engines and AI crawlers entirely.
   robots: {
     index: false,

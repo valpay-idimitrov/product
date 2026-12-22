@@ -163,9 +163,11 @@ export const deriveItem = (it: Item, months = 3): DerivedItem => {
     areaTextColor,
     areaFaint: 'rgba(255,255,255,0.06)',
     areaBadge: hexRgba(areaBright, 0.2),
-    areaHover: 'rgba(20,14,38,0.55)',
+    areaHover: it.plan27 ? hexRgba(areaBright, 0.85) : 'rgba(20,14,38,0.55)',
     areaWritten: hexRgba(areaBright, 0.38),
-    areaSoft: 'rgba(20,14,38,0.35)',
+    areaSoft: it.plan27
+      ? `linear-gradient(90deg, ${hexRgba(areaBright, 0.62)}, ${hexRgba(areaBright, 0.28)})`
+      : 'rgba(20,14,38,0.35)',
     areaMerged: `color-mix(in srgb, ${areaBright} 45%, #062922)`,
     areaDash: hexRgba(areaBright, 0.38),
     areaGrad: `linear-gradient(90deg, ${areaBright}, color-mix(in srgb, ${areaBright} 80%, #ffffff))`,

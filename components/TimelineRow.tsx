@@ -172,6 +172,7 @@ export default function TimelineRow({
             >
               {item.area}
             </span>
+            {!item.plan27 && (
             <span
               style={{
                 padding: '1px 4px',
@@ -188,6 +189,7 @@ export default function TimelineRow({
             >
               {item.priority}
             </span>
+            )}
           </div>
         </div>
 

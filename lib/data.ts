@@ -32,6 +32,26 @@ export const GROUP_TITLE: Record<string, string> = {
   '14': 'Q4 rank 12 — tech debt (QA environments)',
 };
 
+export const YEAR_MONTHS = ['Jan', 'Feb', 'Mar'];
+
+/** 2027 plan (no dates or Jira epics yet): bars sit in January at 0%. */
+export const ITEMS_2027: Item[] = [
+  { n: 1, title: 'Deposits and transactions deprecation', area: 'Payments' },
+  { n: 2, title: 'Payouts and Activity API', area: 'Payouts' },
+  { n: 3, title: 'Statements stability and accuracy', area: 'Statements & Tax' },
+  { n: 4, title: 'Security: automated API key rotations, 2FA authenticator app', area: 'Security' },
+  { n: 5, title: 'ValPay API', area: 'APIs/Integrations' },
+  { n: 6, title: 'Signzy Adyen self-serve onboarding', area: 'Onboarding' },
+  { n: 7, title: 'Aperia integration', area: 'APIs/Integrations' },
+  { n: 8, title: 'Metadata', area: 'Product' },
+  { n: 9, title: 'Analytics', area: 'Product' },
+].map((p) => ({
+  id: `y27_${p.n}`, title: p.title, group: String(p.n), jira: '', area: p.area,
+  priority: 'Medium', status: 'planned' as const, progress: 0, effort: 'Pending',
+  s: 0, e: 0, plan27: true, bullets: [], subItems: [], groups: [],
+  desc: 'Planned for 2027. Scope, Jira epics and dates to be added.',
+}));
+
 export const QUARTER_MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** Observed delivery throughput used for every projection, in estimate-days per week. */

@@ -59,6 +59,8 @@ export interface Item {
   context?: string;
   bullets: Bullet[];
   subItems: unknown[];
+  /** 2027 plan placeholder row: coloured bar, no priority chip, no dates yet. */
+  plan27?: boolean;
   groups?: Group[];
   estimates?: Estimates;
 }

@@ -10,7 +10,8 @@ import { deriveItem } from '@/lib/derive';
 const ACCENT = '#D9CDF2';
 
 export default function Roadmap() {
-  const [view, setView] = useState<'2027' | '2026'>('2027');
+  // 2027 plan only (the 2026 tab was removed; 2026 data stays in lib/data.ts).
+  const view = '2027' as '2027' | '2026';
   const [cat, setCat] = useState('All');
   const is2027 = view === '2027';
   const pool = is2027 ? ITEMS_2027 : ITEMS;
@@ -65,57 +66,6 @@ export default function Roadmap() {
       <RoadmapHeader accent={ACCENT} stats={stats} />
 
       <div style={{ padding: '26px 40px 0' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {(['2027', '2026'] as const).map((y) => {
-            const on = view === y;
-            return (
-              <button
-                key={y}
-                onClick={() => {
-                  setView(y);
-                  setCat('All');
-                  setExpandedId(null);
-                  setAnimTick((t) => t + 1);
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 14,
-                  fontWeight: 700,
-                  letterSpacing: -0.2,
-                  padding: '9px 20px',
-                  border: '1px solid',
-                  borderRadius: 999,
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  background: on ? `color-mix(in srgb, ${ACCENT} 24%, transparent)` : 'rgba(255,255,255,0.04)',
-                  color: on ? '#FFFFFF' : '#E4DCF5',
-                  borderColor: on ? ACCENT : 'rgba(255,255,255,0.16)',
-                }}
-              >
-                <span>{y}</span>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 10,
-                    fontWeight: 700,
-                    padding: '1px 6px',
-                    borderRadius: 4,
-                    background: on ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.08)',
-                    color: '#FFFFFF',
-                  }}
-                >
-                  {y === '2027' ? ITEMS_2027.length : ITEMS.length}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <div style={{ padding: '18px 40px 0' }}>
         <CategoryTabs
           items={pool}
           active={cat}
